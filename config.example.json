@@ -1,0 +1,8 @@
+{
+  "model_size": "base.en",
+  "device": "cuda",
+  "compute_type": "float16",
+  "language": "en",
+  "capitalize_first": false,
+  "strip_trailing_period": false
+}

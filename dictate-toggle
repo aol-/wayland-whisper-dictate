@@ -1,3 +1,30 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PATH="$HOME/.local/bin:$PATH"
-exec $HOME/.local/share/dictate-env/bin/python3 $HOME/.local/bin/dictate-engine.py "$@"
+
+DICTATE_ENV="${DICTATE_ENV:-$HOME/.local/share/dictate-env}"
+
+# Dynamically prepend NVIDIA CUDA wheel library directories if present
+for libdir in "$DICTATE_ENV"/lib/python*/site-packages/nvidia/*/lib; do
+    if [ -d "$libdir" ]; then
+        export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    fi
+done
+
+if [ -f "$SCRIPT_DIR/dictate-engine.py" ]; then
+    ENGINE_SCRIPT="$SCRIPT_DIR/dictate-engine.py"
+elif [ -f "$SCRIPT_DIR/dictate_engine.py" ]; then
+    ENGINE_SCRIPT="$SCRIPT_DIR/dictate_engine.py"
+else
+    ENGINE_SCRIPT="$HOME/.local/bin/dictate-engine.py"
+fi
+
+if [ -x "$DICTATE_ENV/bin/python3" ]; then
+    PYTHON_BIN="$DICTATE_ENV/bin/python3"
+else
+    PYTHON_BIN="python3"
+fi
+
+exec "$PYTHON_BIN" "$ENGINE_SCRIPT" "$@"
