@@ -4,5 +4,13 @@
   "compute_type": "float16",
   "language": "en",
   "capitalize_first": false,
-  "strip_trailing_period": false
+  "strip_trailing_period": false,
+  "min_rms_threshold": 0.005,
+  "min_active_frames": 2,
+  "suppress_hallucinations": true,
+  "hallucination_rms_ceiling": 0.02,
+  "max_no_speech_prob": 0.75,
+  "restore_clipboard": true,
+  "clipboard_restore_delay_ms": 250,
+  "max_clipboard_restore_bytes": 1048576
 }
